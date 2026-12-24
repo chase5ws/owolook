@@ -4,7 +4,7 @@
 
 把 9 個網站換成郵件收件匣外觀的 Chrome 擴充（只換外觀、不爬資料） · A Chrome extension that skins 9 sites as a mail inbox (visual only, no scraping)
 
-![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black) ![Chrome](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white) ![Deploy](https://img.shields.io/badge/deploy-load%20unpacked-lightgrey) ![License](https://img.shields.io/badge/license-MIT-blue)
+[![test](https://github.com/chase5ws/owolook/actions/workflows/test.yml/badge.svg)](https://github.com/chase5ws/owolook/actions/workflows/test.yml) ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black) ![Chrome](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white) ![Deploy](https://img.shields.io/badge/deploy-load%20unpacked-lightgrey) ![License](https://img.shields.io/badge/license-MIT-blue)
 
 介紹簡報 / Slides: https://chase5ws.com/os/slides/owolook/ · 作者網站 / Author: https://chase5ws.com
 
@@ -216,7 +216,7 @@ OwOlook 沒有上架 Chrome 線上應用程式商店，要用「載入未封裝�
 
 OwOlook is not on the Chrome Web Store; load it as an unpacked extension in Chrome or a Chromium browser such as Edge, Brave or Arc.
 
-1. **取得檔案 / Get the files** — [Download ZIP](https://github.com/chase5ws/2026_OwOlook/archive/refs/heads/main.zip) 並解壓到會長期保留的位置，或 `git clone https://github.com/chase5ws/2026_OwOlook.git` / unzip somewhere you will keep, or clone.
+1. **取得檔案 / Get the files** — [Download ZIP](https://github.com/chase5ws/owolook/archive/refs/heads/main.zip) 並解壓到會長期保留的位置，或 `git clone https://github.com/chase5ws/owolook.git` / unzip somewhere you will keep, or clone.
 2. **擴充功能頁 / Extensions page** — 網址列輸入 `chrome://extensions`（Edge：`edge://extensions`）。
 3. **開發人員模式 / Developer mode** — 打開右上角開關 / turn on the top-right switch.
 4. **載入 / Load** — 按「載入未封裝項目 / Load unpacked」，選直接含有 `manifest.json` 的資料夾（ZIP 若多一層要選裡面那層） / choose the folder that directly contains `manifest.json`.
@@ -373,7 +373,7 @@ timeline
 擴充本身的版本號是 `0.9.N`（N = GitHub commit 數），旁邊顯示 commit 短 hash（例如 `0.9.58 · b9a6344`），彈出視窗最下面與擴充卡片都看得到。 / The extension's own version is `0.9.N` (N = commit count) with a short hash (for example `0.9.58 · b9a6344`), shown in the popup and on the extension card.
 
 - 作者 / Author: Chase Tseng · https://chase5ws.com · GitHub [@chase5ws](https://github.com/chase5ws)
-- 專案 / Project: https://github.com/chase5ws/2026_OwOlook
+- 專案 / Project: https://github.com/chase5ws/owolook
 - LinkedIn: https://www.linkedin.com/in/chase5ws/
 - 問題與回報 / Questions and bug reports: support@chase5ws.com，或開 issue／PR / or open an issue or PR
 - 授權 / License: MIT（見 [LICENSE](LICENSE)） / MIT (see [LICENSE](LICENSE))
