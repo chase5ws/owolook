@@ -4,7 +4,7 @@
 
 把 9 個網站換成郵件收件匣外觀的 Chrome 擴充（只換外觀、不爬資料） · A Chrome extension that skins 9 sites as a mail inbox (visual only, no scraping)
 
-[![test](https://github.com/chase5ws/owolook/actions/workflows/test.yml/badge.svg)](https://github.com/chase5ws/owolook/actions/workflows/test.yml) ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black) ![Chrome](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white) ![Deploy](https://img.shields.io/badge/deploy-load%20unpacked-lightgrey) ![License](https://img.shields.io/badge/license-MIT-blue)
+[![CI](https://github.com/chase5ws/owolook/actions/workflows/test.yml/badge.svg)](https://github.com/chase5ws/owolook/actions/workflows/test.yml) ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black) ![Platform](https://img.shields.io/badge/platform-Chrome%20MV3-555555) ![License](https://img.shields.io/badge/license-MIT-blue)
 
 技術簡報（完整技術圖）/ Tech slides (full diagrams): https://chase5ws.com/os/slides/owolook/ · 技術文件 / Technical reference: [docs/TECHNICAL.md](docs/TECHNICAL.md) · 作者網站 / Author: https://chase5ws.com
 
