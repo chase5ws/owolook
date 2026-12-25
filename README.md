@@ -207,7 +207,9 @@ sequenceDiagram
 ├── docs/
 │   ├── screenshot-*.jpg        # 截圖 / screenshots
 │   └── tasks/                  # 開發任務紀錄 / task notes
-└── .github/workflows/readme-ver.yml  # README 標題版本號 / README version
+└── .github/workflows/
+    ├── test.yml               # 每次推送跑全部測試 / runs every test on push
+    └── readme-ver.yml         # README 標題版本號 / README version
 ```
 
 ## 8. 安裝與執行 / Setup & Run
@@ -269,12 +271,14 @@ flowchart LR
     PUSH --> RV["readme-ver.yml<br/>number README ver N"]
     RV -->|"README: ver N [skip ci]"| MAIN["main branch on GitHub"]
     PUSH --> MAIN
+    PUSH --> CI["test.yml<br/>npm test"]
     MAIN --> ZIP["GitHub Download ZIP<br/>or git clone"]
     ZIP --> LOAD["chrome://extensions<br/>Load unpacked"]
 ```
 
 | Workflow | 觸發 / Trigger | 做什麼 / What it does |
 |---|---|---|
+| `test.yml` | 推送到 `main`、PR、手動 / push to `main`, pull requests, manual | `npm ci` 後跑 `npm test`（32 個測試） / Runs `npm test` (32 tests) after `npm ci` |
 | `readme-ver.yml` | 推送到預設分支（非 bot） / push to the default branch (not by the bot) | 計算人為 commit 數 N，把 README 標題改成 `· ver N` 並以 `[skip ci]` 提交 / Writes `· ver N` into the README title |
 | `.githooks/pre-commit`（本機 / local） | 每次 `git commit`（需先 `npm run setup`） / every commit after `npm run setup` | 寫入 `version` = `0.9.N`（N = commit 數）與 `version_name` = 上一個 commit 的短 hash / Writes `0.9.N` and the previous commit's short hash |
 
@@ -308,7 +312,7 @@ This project is not affiliated with, authorized or endorsed by Microsoft, Apple,
 
 - **任務說明檔驅動 / Task-spec driven** — 每一輪改版先在 `docs/tasks/*.md` 寫任務說明（需求、參考、驗收項目 A–I 等），再交給 AI 代理實作；commit 訊息「派工郭靖：…照 repo 的 docs/tasks/… 做」記錄了這個流程，`inbox-rebuild.md` 也記下參考的開源主題專案。 / Each iteration starts with a task spec in `docs/tasks/*.md` that an AI agent implements; commit messages record the dispatch, and `inbox-rebuild.md` names the open-source theme it was modelled on.
 - **AI 協作開發 / AI-assisted development** — 多數 commit 帶 `Co-Authored-By: Claude`；兩個作者帳號（本機與 GitHub 網頁）交錯提交，有 2 個合併 commit。 / Most commits carry a Claude co-author; two author identities alternate, with 2 merge commits.
-- **測試 / Testing** — `node --test`（32 個）在本機執行：manifest 與權限檢查、所有 CSS 以 `html.ols-on` 開頭、腳本不得有網路呼叫，以及用 `test/fixtures/*.html` 與自製 `mini-dom` 驗證每個解析器；沒有 CI 測試。 / 32 local `node --test` tests for manifest, permissions, CSS scoping, no-network rules and each parser against saved HTML fixtures; no CI tests.
+- **測試 / Testing** — `node --test`（32 個）在本機與 GitHub Actions 執行：manifest 與權限檢查、所有 CSS 以 `html.ols-on` 開頭、腳本不得有網路呼叫，以及用 `test/fixtures/*.html` 與自製 `mini-dom` 驗證每個解析器。 / 32 `node --test` tests, run locally and in GitHub Actions, for manifest, permissions, CSS scoping, no-network rules and each parser against saved HTML fixtures.
 - **版本 / Versioning** — 本機 `.githooks/pre-commit` 每次提交把 `manifest.json` 版本寫成 `0.9.N` 與上一個 commit hash（`cd0a6ad`、`1b2ef64`）；`readme-ver.yml` 另把 `ver N` 寫進 README 標題。 / A pre-commit hook stamps `0.9.N` plus the previous hash; `readme-ver.yml` stamps the README title.
 - **快速回退 / Fast reverts** — 不合適的方向直接 `git revert`（2026-12-16 撤回 v1.0 重寫的 3 個 commit）。 / Wrong directions are reverted outright (three v1.0 commits on 2026-12-16).
 
