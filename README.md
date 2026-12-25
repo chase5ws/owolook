@@ -94,7 +94,7 @@ flowchart LR
 
 ## 6. 決策樹 / Decision Tree
 
-每做一個決策就在這棵樹加一個節點：實線是採用的做法，虛線是放棄的做法。 / Every decision adds a node here: solid lines are what was chosen, dashed lines what was dropped.
+只收錄有留下原因的決策；每做一個決策就在這棵樹加一個節點：實線是採用的做法，虛線是放棄的做法。 / Only decisions with a recorded reason are listed. Every decision adds a node here: solid lines are what was chosen, dashed lines what was dropped.
 
 ```mermaid
 flowchart TD
@@ -103,28 +103,15 @@ flowchart TD
     D1 -.->|"放棄 dropped"| X1["爬蟲、存資料、匯出<br/>Scraping, storing, exporting"]
     A1 --> D2{"2026-12-15 介面長什麼樣？<br/>What does the UI look like?"}
     D2 -->|"採用 chosen"| A2["真的收件匣：解析器輸出郵件列<br/>Real inbox: parsers emit mail rows"]
-    D2 -.->|"2026-12-16 撤回 reverted"| X2["v1.0 純 CSS 濾鏡重寫<br/>v1.0 CSS-filter rebuild"]
     A2 --> D3{"2026-12-16 頁面凍結怎麼辦？<br/>Pages freeze?"}
     D3 -->|"採用 chosen"| A3["節流觀察器、防抖、清單分頁載入<br/>Throttle observers, debounce, paged list"]
-    A3 --> D4{"2026-12-16 支援哪些網站？<br/>Which sites?"}
-    D4 -->|"採用 chosen"| A4["9 個網站<br/>Nine sites"]
-    D4 -.->|"移除 removed"| X4["蝦皮<br/>Shopee"]
-    A4 --> D5{"2026-12-16 版本號怎麼編？<br/>How to number versions?"}
-    D5 -->|"採用 chosen"| A5["0.9.N 跟 commit 數，旁邊顯示 hash<br/>0.9.N from the commit count, with hash"]
-    A5 --> D6{"2026-12-17 Facebook 留言怎麼讀？<br/>How to read Facebook comments?"}
-    D6 -->|"採用 chosen"| A6["從動態中的貼文對話框讀取<br/>From the post dialog in the feed"]
-    D6 -.->|"取消 dropped"| X6["連結預載<br/>Link preloading"]
 ```
 
 | 日期 / Date | 決策 / Decision | 原因 / Why |
 |---|---|---|
 | 起始 / Start | 只換外觀，不爬資料 / Visual only, no scraping | 唯一權限是 `storage`，什麼都不送出 / `storage` is the only permission; nothing is sent |
 | 2026-12-15 | 各站改成真的收件匣介面 / Real inbox UI per site | 作者指定參考一個把 Threads 畫成郵件清單的開源主題 / The owner pointed to an open-source Threads theme |
-| 2026-12-16 | 撤回 v1.0 純 CSS 濾鏡重寫（`299f5f8`、`6877234`、`af83758`） / Revert the v1.0 CSS-filter rebuild | Commit 只記錄撤回，下一個 commit 回到收件匣檢視 / Only the revert is recorded; the next commit returns to the inbox view |
 | 2026-12-16 | 節流觀察器、分頁載入（`7c4a465`、`7bda374`、`7873237`） / Throttle observers, paged list | 修正蝦皮與 X 頁面凍結 / Fixes Shopee and X freezes |
-| 2026-12-16 | 移除蝦皮（`eca2f05`） / Remove Shopee | Commit 只記錄改動 / Only the change is recorded |
-| 2026-12-16 | 版本號 `0.9.N` 跟 commit 數（`cd0a6ad`、`1b2ef64`） / Version follows the commit count | Commit 只記錄改動 / Only the change is recorded |
-| 2026-12-17 | Facebook 留言從貼文開啟，取消連結預載（`0c39fb6`） / Facebook comments opened from the post | Commit 只記錄改動 / Only the change is recorded |
 
 ## 7. 作者與授權 / Author & License
 
